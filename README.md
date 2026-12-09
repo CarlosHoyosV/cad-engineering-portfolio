@@ -2,7 +2,7 @@
 
 **Author:** Carlos Hoyos (`@CarlosHoyosV`)  
 **Primary CAD Stack:** AutoCAD (2D/3D), FreeCAD (Parametric 3D, FEM, Python API)  
-**Deliverables:** Industry-standard neutral formats (`.STEP`, `.DXF`, `.STL`), FEA verification reports (CalculiX `ccx`, Gmsh), and interactive 3D web previews.
+**Deliverables:** Industry-standard CAD formats (`.STEP`, `.DXF`, `.STL`), FEA verification reports (CalculiX `ccx`, Gmsh), and interactive 3D web previews.
 
 **Live Interactive 3D Portfolio:** [carloshoyosv.github.io/cad-engineering-portfolio](https://carloshoyosv.github.io/cad-engineering-portfolio/)
 
@@ -33,7 +33,7 @@ The pipeline builds the parametric assembly, validates structural integrity via 
 
 <br>
 
-Portafolio de ingeniería mecánica enfocado en diseño CAD paramétrico (**AutoCAD** y **FreeCAD**), validación estructural por elementos finitos (**CalculiX / Gmsh**) y entregables neutros estándar de la industria (`.STEP`, `.DXF`, `.STL`) listos para manufactura o importación en cualquier software comercial.
+Portafolio de ingeniería mecánica enfocado en diseño CAD paramétrico (**AutoCAD** y **FreeCAD**), validación estructural por elementos finitos (**CalculiX / Gmsh**) y entregables en formatos estándar de la industria (`.STEP`, `.DXF`, `.STL`) listos para manufactura o importación en cualquier software comercial.
 
 Incluye un visor 3D interactivo en navegador publicado con GitHub Pages para inspección directa sin necesidad de instalar software CAD.
 
