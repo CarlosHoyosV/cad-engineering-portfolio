@@ -1,0 +1,18 @@
+{
+  "source_fcstd": "jib_crane.FCStd",
+  "density_kg_m3": 7850.0,
+  "volume_cm3": 20478.74,
+  "mass_kg": 160.76,
+  "bounding_box_mm": {
+    "x": 2035.0,
+    "y": 320.0,
+    "z": 2400.0
+  },
+  "solid_count": 7,
+  "stl_facets": 1472,
+  "artifacts": {
+    "step": "jib_crane.step",
+    "stl": "jib_crane.stl",
+    "dxf": "jib_crane.dxf"
+  }
+}

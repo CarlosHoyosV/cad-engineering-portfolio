@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carlos Hoyos | CAD &amp; Structural FEA Engineering Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --ok: #4ade80;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 32px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.85rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin: 0;
+      font-size: 0.98rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 880px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    #viewer-container {
+      width: 100%;
+      height: 460px;
+      background: #060a14;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+    .viewer-hint {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: rgba(11, 17, 32, 0.78);
+      padding: 4px 8px;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+    .viewer-controls {
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button, .btn {
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid #334155;
+      padding: 8px 14px;
+      border-radius: 5px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    button:hover, .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn-primary {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 500; }
+    .ok { color: var(--ok); font-weight: 600; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>CAD &amp; Structural FEA Engineering Portfolio</h1>
+      <p class="subtitle">Carlos Hoyos (@CarlosHoyosV) | AutoCAD · FreeCAD Parametric 3D · CalculiX FEA · Neutral Deliverables (.STEP / .DXF / .STL)</p>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2 style="margin-top:0; font-size:1.2rem;">Case Study 01: Parametric Cantilever Jib Crane</h2>
+        <div id="viewer-container">
+          <div class="viewer-hint">Left-drag: Orbit | Right-drag: Pan | Scroll: Zoom</div>
+        </div>
+        <div class="viewer-controls">
+          <button id="btn-reset" type="button">Reset Camera</button>
+          <button id="btn-wireframe" type="button">Toggle Wireframe</button>
+          <a class="btn btn-primary" href="./assets/01-cantilever-jib-crane/jib_crane.step" download>Download .STEP</a>
+          <a class="btn" href="./assets/01-cantilever-jib-crane/jib_crane.dxf" download>Download .DXF</a>
+          <a class="btn" href="./assets/01-cantilever-jib-crane/jib_crane.stl" download>Download .STL</a>
+        </div>
+      </section>
+
+      <aside class="card">
+        <h2 style="margin-top:0; font-size:1.2rem;">Engineering Specifications &amp; FEA</h2>
+        <p style="font-size:0.9rem; color:var(--muted);">
+          AISI A36 Structural Steel ($S_y = 250\text{ MPa}$) column-mounted jib crane rated for a <span class="mono">2,500 N</span> vertical tip load at <span class="mono">1,800 mm</span> span.
+        </p>
+        <table>
+          <tbody>
+            <tr><th>Column Section</th><td class="mono">HSS 150x150x8 mm</td></tr>
+            <tr><th>Boom Section</th><td class="mono">RHS 120x80x6 mm</td></tr>
+            <tr><th>Diagonal Brace</th><td class="mono">RHS 80x60x5 mm</td></tr>
+            <tr><th>Assembly Mass</th><td class="mono">160.76 kg</td></tr>
+            <tr><th>Mesh (Gmsh)</th><td class="mono">19,712 nodes (C3D10)</td></tr>
+            <tr><th>Max von Mises (CalculiX)</th><td class="mono ok">25.82 MPa</td></tr>
+            <tr><th>Max Tip Deflection</th><td class="mono ok">1.042 mm</td></tr>
+            <tr><th>Factor of Safety (FEA)</th><td class="mono ok">9.68 (Target &gt;= 2.0)</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:0.84rem; color:var(--muted); margin-top:16px;">
+          Compared against an unbraced cantilever baseline (61.62 MPa, 5.55 mm), the braced + gusseted geometry reduces peak stress by <strong>58.1%</strong> and tip deflection by <strong>81.2%</strong>.
+        </p>
+        <div style="margin-top:16px;">
+          <a class="btn" href="https://github.com/CarlosHoyosV/cad-engineering-portfolio/tree/main/cases/01-cantilever-jib-crane">View Full Engineering Report</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+
+    const container = document.getElementById('viewer-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x060a14);
+
+    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 1, 20000);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+    const dir1 = new THREE.DirectionalLight(0xffffff, 1.1);
+    dir1.position.set(2500, 3500, 2500);
+    scene.add(dir1);
+    const dir2 = new THREE.DirectionalLight(0x38bdf8, 0.45);
+    dir2.position.set(-2000, -1500, 1500);
+    scene.add(dir2);
+
+    const material = new THREE.MeshStandardMaterial({
+      color: 0x94a3b8,
+      metalness: 0.45,
+      roughness: 0.35
+    });
+
+    let meshRef = null;
+    const defaultCamPos = new THREE.Vector3(2400, -2400, 2000);
+
+    const loader = new STLLoader();
+    loader.load('./assets/01-cantilever-jib-crane/jib_crane.stl', (geometry) => {
+      geometry.computeBoundingBox();
+      const center = new THREE.Vector3();
+      geometry.boundingBox.getCenter(center);
+      geometry.translate(-center.x, -center.y, -center.z);
+
+      meshRef = new THREE.Mesh(geometry, material);
+      meshRef.rotation.x = -Math.PI / 2;
+      scene.add(meshRef);
+
+      camera.position.copy(defaultCamPos);
+      controls.target.set(0, 0, 0);
+      controls.update();
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      camera.position.copy(defaultCamPos);
+      controls.target.set(0, 0, 0);
+      controls.update();
+    });
+
+    document.getElementById('btn-wireframe').addEventListener('click', () => {
+      material.wireframe = !material.wireframe;
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>

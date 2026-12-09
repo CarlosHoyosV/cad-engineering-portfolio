@@ -1,0 +1,70 @@
+{
+  "parameters": {
+    "column_height_mm": 2400.0,
+    "column_outer_mm": 150.0,
+    "column_wall_mm": 8.0,
+    "boom_length_mm": 1800.0,
+    "boom_height_mm": 120.0,
+    "boom_width_mm": 80.0,
+    "boom_wall_mm": 6.0,
+    "boom_mount_z_mm": 2100.0,
+    "brace_attach_x_mm": 1050.0,
+    "brace_attach_z_mm": 1050.0,
+    "brace_height_mm": 80.0,
+    "brace_width_mm": 60.0,
+    "brace_wall_mm": 5.0,
+    "baseplate_size_mm": 320.0,
+    "baseplate_thick_mm": 16.0,
+    "bolt_hole_dia_mm": 18.0,
+    "gusset_thick_mm": 10.0,
+    "tip_load_N": 2500.0,
+    "material": {
+      "name": "AISI A36 Structural Steel",
+      "E_MPa": 200000.0,
+      "nu": 0.26,
+      "Sy_MPa": 250.0,
+      "density_kg_m3": 7850.0
+    }
+  },
+  "cad_export": {
+    "source_fcstd": "jib_crane.FCStd",
+    "density_kg_m3": 7850.0,
+    "volume_cm3": 20478.74,
+    "mass_kg": 160.76,
+    "bounding_box_mm": {
+      "x": 2035.0,
+      "y": 320.0,
+      "z": 2400.0
+    },
+    "solid_count": 7,
+    "stl_facets": 1472,
+    "artifacts": {
+      "step": "jib_crane.step",
+      "stl": "jib_crane.stl",
+      "dxf": "jib_crane.dxf"
+    }
+  },
+  "fea_calculix": {
+    "solver": "CalculiX 2.x + Gmsh C3D10",
+    "node_count": 19712,
+    "fixed_nodes": 4561,
+    "loaded_nodes": 251,
+    "max_tip_deflection_mm": 1.042,
+    "max_von_mises_MPa": 25.82,
+    "factor_of_safety_fea": 9.68
+  },
+  "analytical_comparison": {
+    "boom_Ixx_mm4": 4381632.0,
+    "unbraced_baseline": {
+      "max_bending_stress_MPa": 61.62,
+      "tip_deflection_mm": 5.55,
+      "factor_of_safety": 4.06
+    },
+    "braced_overhang_analytical": {
+      "overhang_mm": 750.0,
+      "max_bending_stress_MPa": 25.68,
+      "overhang_deflection_mm": 0.4,
+      "factor_of_safety": 9.74
+    }
+  }
+}
