@@ -21,7 +21,7 @@
 
 ## Structural Verification: Analytical vs. CalculiX FEA
 
-The assembly was meshed with **19,712 nodes** using quadratic tetrahedral elements (`C3D10`) in **Gmsh** and solved in **CalculiX (`ccx`)** with fixed displacement constraints on the top/bottom baseplates and a distributed $-2,500\text{ N}$ vertical load at the tip lifting lug.
+The assembly was meshed with **19,703 nodes** using quadratic tetrahedral elements (`C3D10`) in **Gmsh** and solved in **CalculiX (`ccx`)** with fixed displacement constraints on the top/bottom baseplates and a distributed $-2,500\text{ N}$ vertical load at the tip lifting lug.
 
 | Configuration | Method | Max Stress (MPa) | Max Tip Deflection (mm) | Factor of Safety ($S_y / \sigma_{\max}$) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -37,7 +37,7 @@ The assembly was meshed with **19,712 nodes** using quadratic tetrahedral elemen
 
 ## Industry-Standard Deliverables
 
-All files are generated deterministically via [`build_jib_crane.py`](./build_jib_crane.py) in FreeCAD 1.1+:
+All files are generated deterministically via [`build_jib_crane.py`](./build_jib_crane.py) in FreeCAD 26.3:
 
 * [`jib_crane.step`](./outputs/jib_crane.step) — Neutral ISO 10303-21 STEP solid assembly (importable in AutoCAD, SolidWorks, Inventor, Fusion, ANSYS)
 * [`jib_crane.dxf`](./outputs/jib_crane.dxf) — 2D CAD exchange drawing
@@ -52,7 +52,7 @@ All files are generated deterministically via [`build_jib_crane.py`](./build_jib
 
 <br>
 
-Grúa estructural tipo bandera en voladizo reconstruida paramétricamente desde cero en **FreeCAD 1.1+** bajo acero estructural **AISI A36** ($S_y = 250\text{ MPa}$) para una carga nominal de **2,500 N** a **1,800 mm** de alcance.
+Grúa estructural tipo bandera en voladizo reconstruida paramétricamente desde cero en **FreeCAD 26.3** bajo acero estructural **AISI A36** ($S_y = 250\text{ MPa}$) para una carga nominal de **2,500 N** a **1,800 mm** de alcance.
 
 La incorporación del tirante diagonal (RHS $80 \times 60 \times 5\text{ mm}$) y cartela de refuerzo redujo el esfuerzo máximo en un **58.1%** (de 61.62 MPa a **25.82 MPa** von Mises en CalculiX `C3D10`) y la deflexión en punta en un **81.2%** (de 5.55 mm a **1.042 mm**), alcanzando un **Factor de Seguridad de 9.68**. Todos los entregables están disponibles en formatos neutros estándar de la industria (`.STEP`, `.DXF`, `.STL`).
 

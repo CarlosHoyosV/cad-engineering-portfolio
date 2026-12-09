@@ -7,5 +7,6 @@ venv/
 !.env.example
 *.tmp
 *.bak
+*.FCBak
 .DS_Store
 Thumbs.db

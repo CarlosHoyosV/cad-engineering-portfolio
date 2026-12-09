@@ -49,6 +49,6 @@
   <text x="550" y="308" fill="#4ade80" font-family="Consolas, monospace" font-size="13">FEA FoS      : 9.68 (Target &gt;= 2.0)</text>
 
   <line x1="550" y1="330" x2="868" y2="330" stroke="#334155"/>
-  <text x="550" y="356" fill="#cbd5e1" font-family="Consolas, monospace" font-size="12">Mesh: 19712 nodes (C3D10)</text>
+  <text x="550" y="356" fill="#cbd5e1" font-family="Consolas, monospace" font-size="12">Mesh: 19703 nodes (C3D10)</text>
   <text x="550" y="378" fill="#cbd5e1" font-family="Consolas, monospace" font-size="12">Material: AISI A36 (Sy = 250 MPa)</text>
 </svg>

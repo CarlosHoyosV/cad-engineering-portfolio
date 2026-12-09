@@ -46,9 +46,9 @@
   },
   "fea_calculix": {
     "solver": "CalculiX 2.x + Gmsh C3D10",
-    "node_count": 19712,
-    "fixed_nodes": 4561,
-    "loaded_nodes": 251,
+    "node_count": 19703,
+    "fixed_nodes": 4562,
+    "loaded_nodes": 256,
     "max_tip_deflection_mm": 1.042,
     "max_von_mises_MPa": 25.82,
     "factor_of_safety_fea": 9.68

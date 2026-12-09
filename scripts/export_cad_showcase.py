@@ -1,19 +1,16 @@
 """Deterministic local CAD showcase exporter (0 tokens).
 
-Run with FreeCAD 1.1+ Python:
-    "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe" export_cad_showcase.py --fcstd path/to/model.FCStd --out-dir path/to/outputs
+Run with FreeCAD 26.3 Python:
+    "C:\\Program Files\\FreeCAD 26.3\\bin\\python.exe" export_cad_showcase.py --fcstd path/to/model.FCStd --out-dir path/to/outputs
 """
 
 from __future__ import annotations
 
-import argparse
-import json
 import os
-import shutil
 import sys
 from pathlib import Path
 
-FREECAD_BIN = Path(os.environ.get("FREECAD_BIN_DIR", r"C:\Program Files\FreeCAD 1.1\bin"))
+FREECAD_BIN = Path(os.environ.get("FREECAD_BIN_DIR", r"C:\Program Files\FreeCAD 26.3\bin"))
 if str(FREECAD_BIN) not in sys.path:
     sys.path.insert(0, str(FREECAD_BIN))
 for sub in ("lib", "Mod"):
@@ -25,6 +22,13 @@ import FreeCAD as App  # type: ignore
 import Mesh  # type: ignore
 import MeshPart  # type: ignore
 import Part  # type: ignore
+
+import argparse
+import json
+import os
+import shutil
+import sys
+from pathlib import Path
 
 
 def export_model(

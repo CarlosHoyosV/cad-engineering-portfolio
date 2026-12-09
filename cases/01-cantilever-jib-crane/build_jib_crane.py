@@ -1,6 +1,6 @@
 """Case Study 01: Parametric Cantilever Jib Crane (Original Engineering Reconstruction).
 
-Builds a parametric wall/column-mounted Cantilever Jib Crane in FreeCAD 1.1+
+Builds a parametric wall/column-mounted Cantilever Jib Crane in FreeCAD 26.3
 (AISI A36 Structural Steel), runs headless Gmsh + CalculiX FEA validation,
 computes analytical baseline vs. braced optimization metrics, and writes
 clean neutral deliverables (.FCStd, .STEP, .STL, .DXF, .SVG, metrics.json).
@@ -8,15 +8,11 @@ clean neutral deliverables (.FCStd, .STEP, .STL, .DXF, .SVG, metrics.json).
 
 from __future__ import annotations
 
-import json
-import math
 import os
-import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
-FREECAD_BIN = Path(os.environ.get("FREECAD_BIN_DIR", r"C:\Program Files\FreeCAD 1.1\bin"))
+FREECAD_BIN = Path(os.environ.get("FREECAD_BIN_DIR", r"C:\Program Files\FreeCAD 26.3\bin"))
 if str(FREECAD_BIN) not in sys.path:
     sys.path.insert(0, str(FREECAD_BIN))
 for sub in ("lib", "Mod"):
@@ -26,6 +22,17 @@ for sub in ("lib", "Mod"):
 
 import FreeCAD as App  # type: ignore
 import Part  # type: ignore
+
+# Re-import stdlib modules after FreeCAD init (FreeCAD 26.3 init can reset __main__ globals)
+import json
+import math
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+FREECAD_BIN = Path(os.environ.get("FREECAD_BIN_DIR", r"C:\Program Files\FreeCAD 26.3\bin"))
 
 CASE_DIR = Path(__file__).resolve().parent
 OUT_DIR = CASE_DIR / "outputs"
@@ -162,7 +169,7 @@ def build_assembly() -> tuple[App.Document, Part.Shape]:
     fcstd_path = OUT_DIR / "jib_crane.FCStd"
     doc.saveAs(str(fcstd_path))
 
-    fused = col_shape.multiFuse([bot_plate, top_plate, boom_raw, brace_raw, gusset_shape, lug_shape])
+    fused = col_shape.fuse([bot_plate, top_plate, boom_raw, brace_raw, gusset_shape, lug_shape])
     fused = fused.removeSplitter()
     if len(fused.Solids) != 1:
         raise RuntimeError(f"Expected 1 connected solid after multiFuse, got {len(fused.Solids)}")
