@@ -1,0 +1,104 @@
+{
+  "parameters": {
+    "backplate_height_z_mm": 260.0,
+    "backplate_width_y_mm": 160.0,
+    "backplate_thick_x_mm": 14.0,
+    "backplate_bolt_dia_mm": 14.0,
+    "backplate_bolt_pitch_y_mm": 96.0,
+    "backplate_bolt_z_positions_mm": [
+      22.0,
+      238.0
+    ],
+    "shelf_overhang_x_mm": 240.0,
+    "shelf_width_y_mm": 160.0,
+    "shelf_thick_z_mm": 14.0,
+    "shelf_bottom_z_mm": 202.0,
+    "shelf_overlap_x_mm": 3.0,
+    "shelf_fixture_hole_dia_mm": 14.0,
+    "shelf_fixture_hole_x_mm": 224.0,
+    "shelf_fixture_hole_pitch_y_mm": 90.0,
+    "gusset_thick_y_mm": 10.0,
+    "gusset_y_offset_mm": 50.0,
+    "gusset_span_x_mm": 180.0,
+    "gusset_span_z_mm": 160.0,
+    "gusset_overlap_mm": 3.0,
+    "gusset_toe_snipe_mm": 12.0,
+    "top_seam_chamfer_mm": 4.0,
+    "load_fz_N": -8000.0,
+    "load_zone_x_min_mm": 195.0,
+    "load_zone_x_max_mm": 254.0,
+    "fixed_face_x_max_mm": 1.0,
+    "mesh_char_len_min_mm": 6.0,
+    "mesh_char_len_max_mm": 12.5,
+    "material": {
+      "name": "AISI A36 Structural Steel",
+      "E_MPa": 200000.0,
+      "nu": 0.26,
+      "Sy_MPa": 250.0,
+      "density_kg_m3": 7850.0
+    }
+  },
+  "cad_export": {
+    "source_fcstd": "gusseted_bracket.FCStd",
+    "density_kg_m3": 7850.0,
+    "volume_cm3": 1435.71,
+    "mass_kg": 11.27,
+    "bounding_box_mm": {
+      "x": 254.0,
+      "y": 160.0,
+      "z": 260.0
+    },
+    "solid_count": 1,
+    "stl_facets": 960,
+    "artifacts": {
+      "step": "gusseted_bracket.step",
+      "stl": "gusseted_bracket.stl",
+      "dxf": "gusseted_bracket.dxf"
+    }
+  },
+  "fea_calculix": {
+    "solver": "CalculiX 2.x + Gmsh C3D10",
+    "element_type": "C3D10",
+    "node_count": 18796,
+    "element_count": 9891,
+    "fixed_nodes": 2294,
+    "loaded_nodes": 192,
+    "loaded_faces": 324,
+    "bearing_area_mm2": 9130.78,
+    "bearing_pressure_MPa": 0.8762,
+    "reaction_force_z_N": 7965.57,
+    "negative_jacobians": 0,
+    "max_tip_deflection_mm": 0.1534,
+    "max_vertical_deflection_mm": 0.1523,
+    "max_von_mises_MPa": 95.29,
+    "p99_von_mises_MPa": 43.11,
+    "peak_stress_location_mm": [
+      194.0,
+      47.5,
+      199.0
+    ],
+    "factor_of_safety_fea": 2.62,
+    "factor_of_safety_p99": 5.8
+  },
+  "analytical_comparison": {
+    "shelf_Iyy_mm4": 36586.67,
+    "shelf_Syy_mm3": 5226.67,
+    "effective_lever_arm_mm": 210.5,
+    "ungusseted_baseline": {
+      "sigma_base_MPa": 322.19,
+      "delta_base_mm": 4.1137,
+      "fos_base": 0.78,
+      "yield_status": "FAIL (Yields: sigma > Sy)"
+    },
+    "gusseted_overhang_analytical": {
+      "overhang_lever_arm_mm": 30.5,
+      "nominal_bending_stress_MPa": 46.68
+    },
+    "reduction_vs_baseline": {
+      "max_stress_reduction_pct": 70.4,
+      "p99_stress_reduction_pct": 86.6,
+      "tip_deflection_reduction_pct": 96.3,
+      "fos_gain_factor": 3.38
+    }
+  }
+}
