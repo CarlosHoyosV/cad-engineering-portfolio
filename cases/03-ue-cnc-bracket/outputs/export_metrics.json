@@ -1,0 +1,38 @@
+{
+  "baseline": {
+    "source_fcstd": "machine_mount_baseline.FCStd",
+    "density_kg_m3": 2700.0,
+    "volume_cm3": 364.62,
+    "mass_kg": 0.98,
+    "bounding_box_mm": {
+      "x": 220.0,
+      "y": 120.0,
+      "z": 14.0
+    },
+    "solid_count": 1,
+    "stl_facets": 844,
+    "artifacts": {
+      "step": "machine_mount_baseline.step",
+      "stl": "machine_mount_baseline.stl",
+      "dxf": "machine_mount_baseline.dxf"
+    }
+  },
+  "cnc_lightened": {
+    "source_fcstd": "machine_mount_cnc_lightened.FCStd",
+    "density_kg_m3": 2700.0,
+    "volume_cm3": 269.63,
+    "mass_kg": 0.73,
+    "bounding_box_mm": {
+      "x": 220.0,
+      "y": 120.0,
+      "z": 14.0
+    },
+    "solid_count": 1,
+    "stl_facets": 1528,
+    "artifacts": {
+      "step": "machine_mount_cnc_lightened.step",
+      "stl": "machine_mount_cnc_lightened.stl",
+      "dxf": "machine_mount_cnc_lightened.dxf"
+    }
+  }
+}
