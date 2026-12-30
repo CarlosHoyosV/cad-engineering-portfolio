@@ -1,0 +1,18 @@
+{
+  "source_fcstd": "gusseted_bracket.FCStd",
+  "density_kg_m3": 7850.0,
+  "volume_cm3": 1435.71,
+  "mass_kg": 11.27,
+  "bounding_box_mm": {
+    "x": 254.0,
+    "y": 160.0,
+    "z": 260.0
+  },
+  "solid_count": 1,
+  "stl_facets": 960,
+  "artifacts": {
+    "step": "gusseted_bracket.step",
+    "stl": "gusseted_bracket.stl",
+    "dxf": "gusseted_bracket.dxf"
+  }
+}
