@@ -6,249 +6,1498 @@
   <title>Carlos Hoyos | CAD &amp; Structural FEA Engineering Portfolio</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --border: #1f2937;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #38bdf8;
-      --ok: #4ade80;
+      --slate: #0F172A;
+      --steel-blue: #0284C7;
+      --steel-blue-dark: #0369A1;
+      --accent-load: #B91C1C;
+      --secondary-ok: #0F766E;
+      --warning-amber: #B45309;
+      --muted: #475569;
+      --canvas: #FFFFFF;
+      --panel: #F8FAFC;
+      --header: #EBF1F6;
+      --plate-b: #DCE5EE;
+      --border-subtle: #CBD5E1;
+      --grid: #E2E8F0;
     }
-    * { box-sizing: border-box; }
-    body {
+
+    * {
+      box-sizing: border-box;
+      border-radius: 0;
+    }
+
+    html, body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--slate);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
     }
+
     .container {
-      max-width: 1120px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 32px 20px 64px;
+      padding: 20px 20px 48px;
     }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 20px;
-      margin-bottom: 32px;
+
+    /* Title block header (ISO drafting style) */
+    .title-block {
+      border: 1.5px solid var(--slate);
+      background: var(--canvas);
+      margin-bottom: 16px;
     }
-    h1 {
-      margin: 0 0 6px;
-      font-size: 1.85rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
+
+    .title-block-top {
+      background: var(--header);
+      border-bottom: 1.2px solid var(--slate);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
     }
+
+    .title-block h1 {
+      margin: 0 0 2px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--slate);
+    }
+
     .subtitle {
-      color: var(--muted);
       margin: 0;
-      font-size: 0.98rem;
+      font-size: 0.85rem;
+      color: var(--muted);
     }
-    .grid {
+
+    .title-meta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--slate);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .title-meta span strong {
+      color: var(--steel-blue-dark);
+    }
+
+    /* Multi-case selector tabs */
+    .case-tabs {
       display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 24px;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: none;
+      background: var(--panel);
+    }
+
+    @media (max-width: 760px) {
+      .case-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .case-tab {
+      appearance: none;
+      background: var(--panel);
+      color: var(--slate);
+      border: none;
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 3px solid transparent;
+      padding: 11px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .case-tab:last-child {
+      border-right: none;
+    }
+
+    .case-tab:hover {
+      background: var(--plate-b);
+    }
+
+    .case-tab.active {
+      background: var(--canvas);
+      border-bottom-color: var(--steel-blue);
+    }
+
+    .tab-id {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--steel-blue-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tab-title {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--slate);
+      margin-top: 2px;
+    }
+
+    .tab-meta {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    /* Main workspace grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 16px;
       align-items: start;
     }
-    @media (max-width: 880px) {
-      .grid { grid-template-columns: 1fr; }
+
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 20px;
+
+    .panel {
+      border: 1.2px solid var(--slate);
+      background: var(--canvas);
     }
-    #viewer-container {
-      width: 100%;
-      height: 460px;
-      background: #060a14;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      position: relative;
-      overflow: hidden;
-    }
-    .viewer-hint {
-      position: absolute;
-      bottom: 10px;
-      left: 12px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      background: rgba(11, 17, 32, 0.78);
-      padding: 4px 8px;
-      border-radius: 4px;
-      pointer-events: none;
-    }
-    .viewer-controls {
-      margin-top: 12px;
+
+    .panel-header {
+      background: var(--header);
+      border-bottom: 1.2px solid var(--slate);
+      padding: 8px 12px;
       display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
-    button, .btn {
-      background: #1e293b;
-      color: var(--text);
-      border: 1px solid #334155;
-      padding: 8px 14px;
-      border-radius: 5px;
-      font-size: 0.86rem;
+
+    .panel-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate);
+    }
+
+    .status-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border: 1px solid var(--secondary-ok);
+      color: var(--secondary-ok);
+      background: var(--canvas);
+    }
+
+    .status-badge.load {
+      border-color: var(--accent-load);
+      color: var(--accent-load);
+    }
+
+    /* Case 03 variant toggle bar */
+    .variant-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .variant-bar.visible {
+      display: flex;
+    }
+
+    .variant-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0;
+    }
+
+    .btn-group .ctrl-btn + .ctrl-btn {
+      border-left: none;
+    }
+
+    /* Canvas viewport */
+    #viewport-wrap {
+      position: relative;
+      width: 100%;
+      height: 490px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border-subtle);
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+    }
+
+    @media (max-width: 600px) {
+      #viewport-wrap {
+        height: 360px;
+      }
+    }
+
+    #gl-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+
+    #gl-canvas:active {
+      cursor: grabbing;
+    }
+
+    .viewport-overlay {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 8px;
+      pointer-events: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.71rem;
+      color: var(--muted);
+    }
+
+    .hud-tag {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border-subtle);
+      padding: 3px 7px;
+      color: var(--slate);
+    }
+
+    .loading-banner {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--canvas);
+      border: 1px solid var(--steel-blue);
+      color: var(--steel-blue-dark);
+      padding: 4px 9px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.73rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .loading-banner.visible {
+      display: block;
+    }
+
+    /* Viewer controls toolbar */
+    .toolbar {
+      padding: 10px 12px;
+      background: var(--panel);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .ctrl-btn, .dl-btn {
+      appearance: none;
+      background: var(--canvas);
+      color: var(--slate);
+      border: 1px solid var(--slate);
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
       cursor: pointer;
       text-decoration: none;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
-    button:hover, .btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+
+    .ctrl-btn:hover, .dl-btn:hover {
+      background: var(--header);
+      border-color: var(--steel-blue);
+      color: var(--steel-blue-dark);
     }
-    .btn-primary {
-      border-color: var(--accent);
-      color: var(--accent);
+
+    .ctrl-btn.active {
+      background: var(--slate);
+      color: var(--canvas);
+      border-color: var(--slate);
     }
-    table {
+
+    .dl-btn.primary {
+      background: var(--steel-blue);
+      border-color: var(--steel-blue-dark);
+      color: var(--canvas);
+    }
+
+    .dl-btn.primary:hover {
+      background: var(--steel-blue-dark);
+      color: var(--canvas);
+    }
+
+    /* ISO Spec Table */
+    .spec-body {
+      padding: 0;
+    }
+
+    .case-summary {
+      padding: 10px 12px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.83rem;
+      color: var(--slate);
+    }
+
+    table.iso-table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 12px;
-      font-size: 0.88rem;
+      font-size: 0.81rem;
     }
-    th, td {
+
+    table.iso-table th,
+    table.iso-table td {
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 6px 12px;
       text-align: left;
-      padding: 8px 6px;
-      border-bottom: 1px solid var(--border);
+      vertical-align: top;
     }
-    th { color: var(--muted); font-weight: 500; }
-    .ok { color: var(--ok); font-weight: 600; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+
+    table.iso-table tr.section-row th {
+      background: var(--plate-b);
+      color: var(--slate);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 5px 12px;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    table.iso-table td.key {
+      color: var(--muted);
+      width: 52%;
+    }
+
+    table.iso-table td.val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 600;
+      color: var(--slate);
+      text-align: right;
+    }
+
+    table.iso-table td.val.ok {
+      color: var(--secondary-ok);
+    }
+
+    table.iso-table td.val.load {
+      color: var(--accent-load);
+    }
+
+    table.iso-table td.val.accent {
+      color: var(--steel-blue-dark);
+    }
+
+    .downloads-box {
+      padding: 12px;
+      background: var(--panel);
+      border-top: 1.2px solid var(--slate);
+    }
+
+    .downloads-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate);
+      margin-bottom: 8px;
+    }
+
+    .downloads-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .readme-link {
+      font-size: 0.79rem;
+      color: var(--steel-blue-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .readme-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Mesh Telemetry Strip */
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border-subtle);
+      background: var(--canvas);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+    }
+
+    .telemetry-cell {
+      padding: 6px 10px;
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .telemetry-cell:last-child {
+      border-right: none;
+    }
+
+    .telemetry-cell span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+    }
+
+    .telemetry-cell strong {
+      color: var(--slate);
+    }
+
+    /* Footer Disclaimer */
+    footer.disclaimer {
+      margin-top: 16px;
+      border: 1.2px solid var(--slate);
+      background: var(--panel);
+      padding: 10px 14px;
+      font-size: 0.77rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    footer.disclaimer strong {
+      color: var(--slate);
+    }
+
+    footer.disclaimer a {
+      color: var(--steel-blue-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer.disclaimer a:hover {
+      text-decoration: underline;
+    }
+
+    .error-msg {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background: var(--panel);
+      color: var(--accent-load);
+      font-weight: 600;
+    }
+
+    .error-msg.visible {
+      display: flex;
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>CAD &amp; Structural FEA Engineering Portfolio</h1>
-      <p class="subtitle">Carlos Hoyos (@CarlosHoyosV) | AutoCAD · FreeCAD Parametric 3D · CalculiX FEA · Standard CAD Deliverables (.STEP / .DXF / .STL)</p>
+    <header class="title-block">
+      <div class="title-block-top">
+        <div>
+          <h1>CAD &amp; Structural FEA Engineering Portfolio</h1>
+          <p class="subtitle">Zero-CDN WebGL2 Inspector &mdash; Parametric FreeCAD + CalculiX (<code>ccx</code>) / Gmsh <code>C3D10</code> Benchmarks</p>
+        </div>
+        <div class="title-meta">
+          <span><strong>AUTHOR:</strong> @CarlosHoyosV</span>
+          <span><strong>ENGINE:</strong> VANILLA WEBGL2</span>
+          <span><strong>LICENSE:</strong> MIT</span>
+        </div>
+      </div>
+      <nav class="case-tabs" aria-label="Case study selector">
+        <button type="button" class="case-tab active" data-case="01">
+          <span class="tab-id">Case 01 &middot; AISI A36</span>
+          <span class="tab-title">Cantilever Jib Crane</span>
+          <span class="tab-meta">2.5 kN tip load &middot; FoS 9.68 &middot; 160.76 kg</span>
+        </button>
+        <button type="button" class="case-tab" data-case="02">
+          <span class="tab-id">Case 02 &middot; AISI A36</span>
+          <span class="tab-title">Gusseted Industrial Bracket</span>
+          <span class="tab-meta">8.0 kN load &middot; FoS 2.62 (p99: 5.80) &middot; 11.27 kg</span>
+        </button>
+        <button type="button" class="case-tab" data-case="03">
+          <span class="tab-id">Case 03 &middot; Al 6061-T6</span>
+          <span class="tab-title">Generic Machine Mount (u<sub>e</sub> CNC)</span>
+          <span class="tab-meta">4.0 kN load &middot; &minus;26.05% mass &middot; FoS 3.73</span>
+        </button>
+      </nav>
     </header>
 
-    <div class="grid">
-      <section class="card">
-        <h2 style="margin-top:0; font-size:1.2rem;">Case Study 01: Parametric Cantilever Jib Crane</h2>
-        <div id="viewer-container">
-          <div class="viewer-hint">Left-drag: Orbit | Right-drag: Pan | Scroll: Zoom</div>
+    <main class="workspace">
+      <!-- Left: 3D WebGL2 Viewport -->
+      <section class="panel" aria-label="3D CAD Viewport">
+        <div class="panel-header">
+          <span class="panel-title" id="viewport-title">Case 01 &mdash; Parametric Cantilever Jib Crane</span>
+          <span class="status-badge" id="viewport-status">SOLVER: CALCULIX C3D10</span>
         </div>
-        <div class="viewer-controls">
-          <button id="btn-reset" type="button">Reset Camera</button>
-          <button id="btn-wireframe" type="button">Toggle Wireframe</button>
-          <a class="btn btn-primary" href="./assets/01-cantilever-jib-crane/jib_crane.step" download>Download .STEP</a>
-          <a class="btn" href="./assets/01-cantilever-jib-crane/jib_crane.dxf" download>Download .DXF</a>
-          <a class="btn" href="./assets/01-cantilever-jib-crane/jib_crane.stl" download>Download .STL</a>
+
+        <div class="variant-bar" id="case03-variant-bar">
+          <span class="variant-label">Geometry Variant</span>
+          <div class="btn-group" role="group" aria-label="Case 03 variant selector">
+            <button type="button" class="ctrl-btn" id="btn-variant-baseline" data-variant="baseline">Baseline (0.9845 kg)</button>
+            <button type="button" class="ctrl-btn active" id="btn-variant-lightened" data-variant="lightened">u<sub>e</sub> CNC-Lightened (0.728 kg)</button>
+          </div>
+        </div>
+
+        <div id="viewport-wrap">
+          <canvas id="gl-canvas"></canvas>
+          <div class="loading-banner" id="loading-banner">LOADING STL...</div>
+          <div class="error-msg" id="webgl-error">WebGL2 is unavailable in this browser or context. Use the direct .STEP / .DXF / .STL download links on the right.</div>
+          <div class="viewport-overlay">
+            <span class="hud-tag">LMB: Orbit &middot; RMB/Shift: Pan &middot; Wheel: Zoom &middot; Touch Supported</span>
+            <span class="hud-tag" id="hud-view">VIEW: ISO</span>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="ctrl-group" role="group" aria-label="Camera presets">
+            <button type="button" class="ctrl-btn active" data-view="iso">Iso</button>
+            <button type="button" class="ctrl-btn" data-view="front">Front</button>
+            <button type="button" class="ctrl-btn" data-view="side">Side</button>
+            <button type="button" class="ctrl-btn" data-view="top">Top</button>
+            <button type="button" class="ctrl-btn" data-view="reset">Reset</button>
+          </div>
+          <div class="ctrl-group">
+            <button type="button" class="ctrl-btn" id="btn-wireframe">Wireframe: OFF</button>
+            <button type="button" class="ctrl-btn active" id="btn-grid">Grid: ON</button>
+          </div>
+        </div>
+
+        <div class="telemetry-strip">
+          <div class="telemetry-cell">
+            <span>STL Triangles</span>
+            <strong id="meta-tris">&mdash;</strong>
+          </div>
+          <div class="telemetry-cell">
+            <span>Bounding Box (mm)</span>
+            <strong id="meta-bbox">&mdash;</strong>
+          </div>
+          <div class="telemetry-cell">
+            <span>Active File</span>
+            <strong id="meta-file">&mdash;</strong>
+          </div>
         </div>
       </section>
 
-      <aside class="card">
-        <h2 style="margin-top:0; font-size:1.2rem;">Engineering Specifications &amp; FEA</h2>
-        <p style="font-size:0.9rem; color:var(--muted);">
-          AISI A36 Structural Steel (S<sub>y</sub> = 250 MPa) column-mounted jib crane rated for a <span class="mono">2,500 N</span> vertical tip load at <span class="mono">1,800 mm</span> span.
-        </p>
-        <table>
-          <tbody>
-            <tr><th>Column Section</th><td class="mono">HSS 150x150x8 mm</td></tr>
-            <tr><th>Boom Section</th><td class="mono">RHS 120x80x6 mm</td></tr>
-            <tr><th>Diagonal Brace</th><td class="mono">RHS 80x60x5 mm</td></tr>
-            <tr><th>Assembly Mass</th><td class="mono">160.76 kg</td></tr>
-            <tr><th>Mesh (Gmsh)</th><td class="mono">19,703 nodes (C3D10)</td></tr>
-            <tr><th>Max von Mises (CalculiX)</th><td class="mono ok">25.82 MPa</td></tr>
-            <tr><th>Max Tip Deflection</th><td class="mono ok">1.042 mm</td></tr>
-            <tr><th>Factor of Safety (FEA)</th><td class="mono ok">9.68 (Target &gt;= 2.0)</td></tr>
-          </tbody>
-        </table>
-        <p style="font-size:0.84rem; color:var(--muted); margin-top:16px;">
-          Compared against an unbraced cantilever baseline (61.62 MPa, 5.55 mm), the braced + gusseted geometry reduces peak stress by <strong>58.1%</strong> and tip deflection by <strong>81.2%</strong>.
-        </p>
-        <div style="margin-top:16px;">
-          <a class="btn" href="https://github.com/CarlosHoyosV/cad-engineering-portfolio/tree/main/cases/01-cantilever-jib-crane">View Full Engineering Report</a>
+      <!-- Right: ISO Spec & FEA Verification Table -->
+      <aside class="panel" aria-label="Engineering specifications and downloads">
+        <div class="panel-header">
+          <span class="panel-title">ISO Specification &amp; FEA Table</span>
+          <span class="status-badge" id="fos-badge">FoS: 9.68</span>
+        </div>
+        <div class="spec-body">
+          <div class="case-summary" id="case-summary"></div>
+          <table class="iso-table">
+            <tbody id="spec-tbody"></tbody>
+          </table>
+        </div>
+        <div class="downloads-box">
+          <div class="downloads-title">Direct CAD Deliverables</div>
+          <div class="downloads-grid" id="download-links"></div>
+          <a class="readme-link" id="readme-link" href="https://github.com/CarlosHoyosV/cad-engineering-portfolio/blob/main/cases/01-cantilever-jib-crane/README.md" target="_blank" rel="noopener noreferrer">Open Case Study Report (README.md) &rarr;</a>
         </div>
       </aside>
-    </div>
+    </main>
+
+    <footer class="disclaimer">
+      <div>
+        <strong>Engineering Scope &amp; Liability Disclaimer:</strong> Models, FEA benchmarks, and CAD deliverables are provided strictly for educational, methodological demonstration, and technical portfolio purposes on an <strong>&ldquo;AS IS&rdquo;</strong> basis under the MIT License. Not a certified structural calculation or fabrication sign-off.
+      </div>
+      <div>
+        <a href="https://github.com/CarlosHoyosV/cad-engineering-portfolio" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+      </div>
+    </footer>
   </div>
 
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  <script>
+    (function () {
+      "use strict";
+
+      /* ------------------------------------------------------------------ */
+      /* Verified Case Study Dataset (exact metrics.json values)            */
+      /* ------------------------------------------------------------------ */
+      const REPO_BLOB = "https://github.com/CarlosHoyosV/cad-engineering-portfolio/blob/main/";
+
+      const CASES = {
+        "01": {
+          title: "Case 01 — Parametric Cantilever Jib Crane",
+          summary: "Braced steel jib crane assembly built from hollow rectangular sections, baseplate, and gusset plates. Evaluated under a 2.5 kN vertical tip load with fixed baseplate anchorage.",
+          readme: REPO_BLOB + "cases/01-cantilever-jib-crane/README.md",
+          solverBadge: "SOLVER: CALCULIX C3D10",
+          fosBadge: "FoS: 9.68",
+          defaultVariant: "main",
+          variants: {
+            main: {
+              label: "Assembly",
+              stl: "./assets/01-cantilever-jib-crane/jib_crane.stl",
+              step: "./assets/01-cantilever-jib-crane/jib_crane.step",
+              dxf: "./assets/01-cantilever-jib-crane/jib_crane.dxf",
+              color: [0.22, 0.34, 0.45],
+              specular: [0.55, 0.62, 0.70],
+              upAxis: "Z",
+              rows: [
+                { section: "Material & Geometry" },
+                { k: "Material", v: "AISI A36 Structural Steel" },
+                { k: "Yield Strength (Sy)", v: "250.0 MPa" },
+                { k: "Mass (7,850 kg/m³)", v: "160.76 kg" },
+                { k: "Volume / Solid Count", v: "20,478.74 cm³ (7 solids)" },
+                { k: "Overall Envelope (X×Y×Z)", v: "2035 × 320 × 2400 mm" },
+                { k: "Boom Length / Column H", v: "1800 / 2400 mm" },
+                { section: "CalculiX FEA Verification" },
+                { k: "Applied Tip Load", v: "2,500 N (2.5 kN)", cls: "load" },
+                { k: "Mesh (Gmsh C3D10)", v: "19,703 nodes" },
+                { k: "Max von Mises Stress", v: "25.82 MPa", cls: "accent" },
+                { k: "Max Tip Deflection", v: "1.042 mm" },
+                { k: "Factor of Safety (FEA)", v: "9.68", cls: "ok" },
+                { section: "Analytical Benchmark" },
+                { k: "Unbraced Stress / Defl.", v: "61.62 MPa / 5.55 mm" },
+                { k: "Braced Overhang Analytical", v: "25.68 MPa (FoS 9.74)" }
+              ]
+            }
+          }
+        },
+        "02": {
+          title: "Case 02 — Parametric Gusseted Industrial Bracket",
+          summary: "Welded-style single-solid mounting bracket with twin triangular gusset ribs, toe snipes, and bolted shelf interface. Evaluated under an 8.0 kN downward bearing load.",
+          readme: REPO_BLOB + "cases/02-gusseted-bracket/README.md",
+          solverBadge: "SOLVER: CALCULIX C3D10 (0 NEG J)",
+          fosBadge: "FoS: 2.62 (p99: 5.80)",
+          defaultVariant: "main",
+          variants: {
+            main: {
+              label: "Gusseted Solid",
+              stl: "./assets/02-gusseted-bracket/gusseted_bracket.stl",
+              step: "./assets/02-gusseted-bracket/gusseted_bracket.step",
+              dxf: "./assets/02-gusseted-bracket/gusseted_bracket.dxf",
+              color: [0.18, 0.36, 0.48],
+              specular: [0.60, 0.68, 0.75],
+              upAxis: "Z",
+              rows: [
+                { section: "Material & Geometry" },
+                { k: "Material", v: "AISI A36 Structural Steel" },
+                { k: "Yield Strength (Sy)", v: "250.0 MPa" },
+                { k: "Mass (7,850 kg/m³)", v: "11.27 kg" },
+                { k: "Volume / Solid Count", v: "1,435.71 cm³ (1 solid)" },
+                { k: "Overall Envelope (X×Y×Z)", v: "254 × 160 × 260 mm" },
+                { k: "Plate Thickness / Gussets", v: "14 mm / 2× 10 mm" },
+                { section: "CalculiX FEA Verification" },
+                { k: "Applied Vertical Load", v: "-8,000 N (8.0 kN)", cls: "load" },
+                { k: "Mesh (C3D10)", v: "18,796 nodes / 9,891 elem" },
+                { k: "Negative Jacobians", v: "0", cls: "ok" },
+                { k: "Max von Mises (p99)", v: "95.29 MPa (43.11 MPa)", cls: "accent" },
+                { k: "Max Tip Deflection", v: "0.1534 mm" },
+                { k: "Reaction Force Fz", v: "7,965.57 N" },
+                { k: "Factor of Safety (Peak / p99)", v: "2.62 / 5.80", cls: "ok" },
+                { section: "Reduction vs. Ungusseted Baseline" },
+                { k: "Peak / p99 Stress Reduction", v: "−70.4% / −86.6%", cls: "ok" },
+                { k: "Tip Deflection Reduction", v: "−96.3% (4.1137 → 0.1534)", cls: "ok" }
+              ]
+            }
+          }
+        },
+        "03": {
+          title: "Case 03 — Generic Industrial Machine Mount (uₑ CNC)",
+          summary: "Aluminum 6061-T6 machined cantilever mount comparing a solid baseline plate against a 3-pocket CNC-lightened geometry guided by elastic strain energy density (uₑ) with minimum corner fillet R = 5.5 mm.",
+          readme: REPO_BLOB + "cases/03-ue-cnc-bracket/README.md",
+          solverBadge: "SOLVER: *STATIC + *BUCKLE",
+          fosBadge: "FoS: 3.73 · −26.05% MASS",
+          defaultVariant: "lightened",
+          variants: {
+            baseline: {
+              label: "Baseline Plate",
+              stl: "./assets/03-ue-cnc-bracket/machine_mount_baseline.stl",
+              step: "./assets/03-ue-cnc-bracket/machine_mount_baseline.step",
+              dxf: "./assets/03-ue-cnc-bracket/machine_mount_baseline.dxf",
+              color: [0.54, 0.60, 0.66],
+              specular: [0.78, 0.82, 0.86],
+              upAxis: "Y",
+              fosBadge: "FoS: 4.31 · BASELINE",
+              rows: [
+                { section: "Material & Geometry (Baseline)" },
+                { k: "Material", v: "Aluminum 6061-T6" },
+                { k: "Yield Strength (Sy)", v: "276.0 MPa" },
+                { k: "Mass (2,700 kg/m³)", v: "0.9845 kg" },
+                { k: "Volume / Envelope", v: "364.62 cm³ · 220×120×14 mm" },
+                { k: "Fixed Bores / Load Bore", v: "2× Ø10 mm / Ø12 mm" },
+                { section: "CalculiX *STATIC + *BUCKLE" },
+                { k: "Applied Bearing Load (Fy)", v: "-4,000 N (4.0 kN)", cls: "load" },
+                { k: "Mesh (C3D10)", v: "20,677 nodes / 11,555 elem" },
+                { k: "Negative Jacobians", v: "0 (min detJ 24.50)", cls: "ok" },
+                { k: "Max von Mises (p99)", v: "63.96 MPa (29.43 MPa)", cls: "accent" },
+                { k: "Max Displacement / Bore Uy", v: "0.1024 mm / -0.0852 mm" },
+                { k: "Compliance", v: "170.377 N·mm" },
+                { k: "Factor of Safety (Yield)", v: "4.31", cls: "ok" },
+                { k: "1st Buckling Factor (λ₁)", v: "109.123", cls: "ok" },
+                { k: "Max uₑ Density", v: "0.02753 mJ/mm³" }
+              ]
+            },
+            lightened: {
+              label: "uₑ CNC-Lightened",
+              stl: "./assets/03-ue-cnc-bracket/machine_mount_cnc_lightened.stl",
+              step: "./assets/03-ue-cnc-bracket/machine_mount_cnc_lightened.step",
+              dxf: "./assets/03-ue-cnc-bracket/machine_mount_cnc_lightened.dxf",
+              color: [0.06, 0.46, 0.43],
+              specular: [0.68, 0.80, 0.78],
+              upAxis: "Y",
+              fosBadge: "FoS: 3.73 · −26.05% MASS",
+              rows: [
+                { section: "Material & Geometry (uₑ CNC-Lightened)" },
+                { k: "Material", v: "Aluminum 6061-T6" },
+                { k: "Yield Strength (Sy)", v: "276.0 MPa" },
+                { k: "Mass (Saved vs. Baseline)", v: "0.728 kg (−26.05%)", cls: "ok" },
+                { k: "Volume / Envelope", v: "269.63 cm³ · 220×120×14 mm" },
+                { k: "Min Pocket Fillet (R_min 4)", v: "5.5 mm (Ø6.35 endmill)", cls: "ok" },
+                { k: "Min Outer Rib / Collar", v: "12.0 mm / 2.667×D", cls: "ok" },
+                { section: "CalculiX *STATIC + *BUCKLE" },
+                { k: "Applied Bearing Load (Fy)", v: "-4,000 N (4.0 kN)", cls: "load" },
+                { k: "Mesh (C3D10)", v: "21,377 nodes / 11,528 elem" },
+                { k: "Negative Jacobians", v: "0 (min detJ 12.94)", cls: "ok" },
+                { k: "Max von Mises (p99)", v: "74.02 MPa (45.69 MPa)", cls: "accent" },
+                { k: "Max Displacement / Bore Uy", v: "0.1909 mm / -0.1667 mm" },
+                { k: "Compliance Ratio", v: "1.957× (333.422 N·mm)" },
+                { k: "Factor of Safety (Yield)", v: "3.73", cls: "ok" },
+                { k: "1st Buckling Factor (λ₁)", v: "62.608", cls: "ok" },
+                { k: "Removed / Retained uₑ Ratio", v: "0.3695", cls: "ok" }
+              ]
+            }
+          }
+        }
+      };
+
+      /* ------------------------------------------------------------------ */
+      /* Pure JS Binary + ASCII STL Parser                                  */
+      /* ------------------------------------------------------------------ */
+      function parseSTL(buffer) {
+        if (buffer.byteLength >= 84) {
+          const view = new DataView(buffer);
+          const triCount = view.getUint32(80, true);
+          const expectedLen = 84 + triCount * 50;
+          if (expectedLen === buffer.byteLength) {
+            return parseBinarySTL(view, triCount);
+          }
+        }
+        const text = new TextDecoder("utf-8").decode(buffer);
+        if (text.trimStart().startsWith("solid")) {
+          const parsed = parseAsciiSTL(text);
+          if (parsed.triCount > 0) return parsed;
+        }
+        const view = new DataView(buffer);
+        const triCount = view.getUint32(80, true);
+        if (buffer.byteLength >= 84 + triCount * 50) {
+          return parseBinarySTL(view, triCount);
+        }
+        throw new Error("Unsupported or empty STL payload.");
       }
-    }
-  </script>
-  <script type="module">
-    import * as THREE from 'three';
-    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-    import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 
-    const container = document.getElementById('viewer-container');
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x060a14);
+      function computeBoundsAndNormals(positions, triCount) {
+        let minX = Infinity, minY = Infinity, minZ = Infinity;
+        let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+        const normals = new Float32Array(triCount * 9);
 
-    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 1, 20000);
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setPixelRatio(window.devicePixelRatio);
-    container.appendChild(renderer.domElement);
+        for (let i = 0; i < triCount; i++) {
+          const b = i * 9;
+          const ax = positions[b], ay = positions[b + 1], az = positions[b + 2];
+          const bx = positions[b + 3], by = positions[b + 4], bz = positions[b + 5];
+          const cx = positions[b + 6], cy = positions[b + 7], cz = positions[b + 8];
 
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
+          minX = Math.min(minX, ax, bx, cx);
+          minY = Math.min(minY, ay, by, cy);
+          minZ = Math.min(minZ, az, bz, cz);
+          maxX = Math.max(maxX, ax, bx, cx);
+          maxY = Math.max(maxY, ay, by, cy);
+          maxZ = Math.max(maxZ, az, bz, cz);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.65));
-    const dir1 = new THREE.DirectionalLight(0xffffff, 1.1);
-    dir1.position.set(2500, 3500, 2500);
-    scene.add(dir1);
-    const dir2 = new THREE.DirectionalLight(0x38bdf8, 0.45);
-    dir2.position.set(-2000, -1500, 1500);
-    scene.add(dir2);
+          const ux = bx - ax, uy = by - ay, uz = bz - az;
+          const vx = cx - ax, vy = cy - ay, vz = cz - az;
+          let nx = uy * vz - uz * vy;
+          let ny = uz * vx - ux * vz;
+          let nz = ux * vy - uy * vx;
+          const len = Math.hypot(nx, ny, nz) || 1.0;
+          nx /= len; ny /= len; nz /= len;
 
-    const material = new THREE.MeshStandardMaterial({
-      color: 0x94a3b8,
-      metalness: 0.45,
-      roughness: 0.35
-    });
+          normals[b] = normals[b + 3] = normals[b + 6] = nx;
+          normals[b + 1] = normals[b + 4] = normals[b + 7] = ny;
+          normals[b + 2] = normals[b + 5] = normals[b + 8] = nz;
+        }
 
-    let meshRef = null;
-    const defaultCamPos = new THREE.Vector3(2400, -2400, 2000);
+        return {
+          positions,
+          normals,
+          triCount,
+          min: [minX, minY, minZ],
+          max: [maxX, maxY, maxZ],
+          size: [maxX - minX, maxY - minY, maxZ - minZ],
+          center: [(minX + maxX) * 0.5, (minY + maxY) * 0.5, (minZ + maxZ) * 0.5]
+        };
+      }
 
-    const loader = new STLLoader();
-    loader.load('./assets/01-cantilever-jib-crane/jib_crane.stl', (geometry) => {
-      geometry.computeBoundingBox();
-      const center = new THREE.Vector3();
-      geometry.boundingBox.getCenter(center);
-      geometry.translate(-center.x, -center.y, -center.z);
+      function parseBinarySTL(view, triCount) {
+        const positions = new Float32Array(triCount * 9);
+        let offset = 84;
+        for (let i = 0; i < triCount; i++) {
+          const b = i * 9;
+          // Skip stored facet normal (12 bytes), recompute cleanly from vertices
+          offset += 12;
+          positions[b] = view.getFloat32(offset, true); offset += 4;
+          positions[b + 1] = view.getFloat32(offset, true); offset += 4;
+          positions[b + 2] = view.getFloat32(offset, true); offset += 4;
+          positions[b + 3] = view.getFloat32(offset, true); offset += 4;
+          positions[b + 4] = view.getFloat32(offset, true); offset += 4;
+          positions[b + 5] = view.getFloat32(offset, true); offset += 4;
+          positions[b + 6] = view.getFloat32(offset, true); offset += 4;
+          positions[b + 7] = view.getFloat32(offset, true); offset += 4;
+          positions[b + 8] = view.getFloat32(offset, true); offset += 4;
+          offset += 2; // attribute byte count
+        }
+        return computeBoundsAndNormals(positions, triCount);
+      }
 
-      meshRef = new THREE.Mesh(geometry, material);
-      meshRef.rotation.x = -Math.PI / 2;
-      scene.add(meshRef);
+      function parseAsciiSTL(text) {
+        const regex = /vertex\s+([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)\s+([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)\s+([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)/g;
+        const coords = [];
+        let m;
+        while ((m = regex.exec(text)) !== null) {
+          coords.push(parseFloat(m[1]), parseFloat(m[2]), parseFloat(m[3]));
+        }
+        const triCount = Math.floor(coords.length / 9);
+        const positions = new Float32Array(coords.slice(0, triCount * 9));
+        return computeBoundsAndNormals(positions, triCount);
+      }
 
-      camera.position.copy(defaultCamPos);
-      controls.target.set(0, 0, 0);
-      controls.update();
-    });
+      /* ------------------------------------------------------------------ */
+      /* Minimal 4x4 Matrix Math (Column-major for WebGL2)                  */
+      /* ------------------------------------------------------------------ */
+      function mat4Perspective(fovy, aspect, near, far) {
+        const f = 1.0 / Math.tan(fovy * 0.5);
+        const nf = 1.0 / (near - far);
+        return new Float32Array([
+          f / aspect, 0, 0, 0,
+          0, f, 0, 0,
+          0, 0, (far + near) * nf, -1,
+          0, 0, (2 * far * near) * nf, 0
+        ]);
+      }
 
-    document.getElementById('btn-reset').addEventListener('click', () => {
-      camera.position.copy(defaultCamPos);
-      controls.target.set(0, 0, 0);
-      controls.update();
-    });
+      function mat4LookAt(eye, target, up) {
+        let zx = eye[0] - target[0], zy = eye[1] - target[1], zz = eye[2] - target[2];
+        let zl = Math.hypot(zx, zy, zz) || 1;
+        zx /= zl; zy /= zl; zz /= zl;
 
-    document.getElementById('btn-wireframe').addEventListener('click', () => {
-      material.wireframe = !material.wireframe;
-    });
+        let xx = up[1] * zz - up[2] * zy;
+        let xy = up[2] * zx - up[0] * zz;
+        let xz = up[0] * zy - up[1] * zx;
+        let xl = Math.hypot(xx, xy, xz) || 1;
+        xx /= xl; xy /= xl; xz /= xl;
 
-    window.addEventListener('resize', () => {
-      camera.aspect = container.clientWidth / container.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(container.clientWidth, container.clientHeight);
-    });
+        const yx = zy * xz - zz * xy;
+        const yy = zz * xx - zx * xz;
+        const yz = zx * xy - zy * xx;
 
-    function animate() {
-      requestAnimationFrame(animate);
-      controls.update();
-      renderer.render(scene, camera);
-    }
-    animate();
+        return new Float32Array([
+          xx, yx, zx, 0,
+          xy, yy, zy, 0,
+          xz, yz, zz, 0,
+          -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
+          -(yx * eye[0] + yy * eye[1] + yz * eye[2]),
+          -(zx * eye[0] + zy * eye[1] + zz * eye[2]),
+          1
+        ]);
+      }
+
+      function mat4Multiply(a, b) {
+        const out = new Float32Array(16);
+        for (let c = 0; c < 4; c++) {
+          for (let r = 0; r < 4; r++) {
+            out[c * 4 + r] =
+              a[0 * 4 + r] * b[c * 4 + 0] +
+              a[1 * 4 + r] * b[c * 4 + 1] +
+              a[2 * 4 + r] * b[c * 4 + 2] +
+              a[3 * 4 + r] * b[c * 4 + 3];
+          }
+        }
+        return out;
+      }
+
+      function mat4FromTranslationScale(tx, ty, tz, s) {
+        return new Float32Array([
+          s, 0, 0, 0,
+          0, s, 0, 0,
+          0, 0, s, 0,
+          tx, ty, tz, 1
+        ]);
+      }
+
+      function mat4RotateX(angle) {
+        const c = Math.cos(angle), s = Math.sin(angle);
+        return new Float32Array([
+          1, 0, 0, 0,
+          0, c, s, 0,
+          0, -s, c, 0,
+          0, 0, 0, 1
+        ]);
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* WebGL2 Renderer Setup                                              */
+      /* ------------------------------------------------------------------ */
+      const canvas = document.getElementById("gl-canvas");
+      const gl = canvas.getContext("webgl2", { antialias: true, alpha: false });
+      const errorEl = document.getElementById("webgl-error");
+
+      if (!gl) {
+        errorEl.classList.add("visible");
+      }
+
+      const VS_MESH = `#version 300 es
+        precision highp float;
+        in vec3 aPos;
+        in vec3 aNormal;
+        uniform mat4 uMVP;
+        uniform mat4 uModel;
+        out vec3 vNormal;
+        out vec3 vWorldPos;
+        void main() {
+          vec4 wp = uModel * vec4(aPos, 1.0);
+          vWorldPos = wp.xyz;
+          vNormal = normalize(mat3(uModel) * aNormal);
+          gl_Position = uMVP * vec4(aPos, 1.0);
+        }
+      `;
+
+      const FS_MESH = `#version 300 es
+        precision highp float;
+        in vec3 vNormal;
+        in vec3 vWorldPos;
+        uniform vec3 uBaseColor;
+        uniform vec3 uSpecColor;
+        uniform vec3 uEye;
+        out vec4 fragColor;
+        void main() {
+          vec3 N = normalize(vNormal);
+          if (!gl_FrontFacing) N = -N;
+          vec3 V = normalize(uEye - vWorldPos);
+
+          // Studio 3-point CAD lighting
+          vec3 L1 = normalize(vec3(0.65, 0.85, 0.55));
+          vec3 L2 = normalize(vec3(-0.70, 0.25, -0.50));
+          vec3 L3 = normalize(vec3(0.0, -0.90, 0.35));
+
+          float d1 = max(dot(N, L1), 0.0);
+          float d2 = max(dot(N, L2), 0.0);
+          float d3 = max(dot(N, L3), 0.0);
+
+          vec3 H1 = normalize(L1 + V);
+          vec3 H2 = normalize(L2 + V);
+          float s1 = pow(max(dot(N, H1), 0.0), 42.0);
+          float s2 = pow(max(dot(N, H2), 0.0), 24.0);
+
+          float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.0) * 0.14;
+
+          vec3 ambient = uBaseColor * 0.34;
+          vec3 diffuse = uBaseColor * (d1 * 0.72 + d2 * 0.26 + d3 * 0.12);
+          vec3 spec = uSpecColor * (s1 * 0.55 + s2 * 0.16) + vec3(fresnel * 0.85);
+
+          vec3 color = ambient + diffuse + spec;
+          fragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+        }
+      `;
+
+      const VS_LINE = `#version 300 es
+        precision highp float;
+        in vec3 aPos;
+        uniform mat4 uMVP;
+        void main() {
+          gl_Position = uMVP * vec4(aPos, 1.0);
+        }
+      `;
+
+      const FS_LINE = `#version 300 es
+        precision highp float;
+        uniform vec4 uColor;
+        out vec4 fragColor;
+        void main() {
+          fragColor = uColor;
+        }
+      `;
+
+      function compileShader(type, src) {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+          throw new Error(gl.getShaderInfoLog(sh) || "Shader compile error");
+        }
+        return sh;
+      }
+
+      function createProgram(vsSrc, fsSrc) {
+        const p = gl.createProgram();
+        gl.attachShader(p, compileShader(gl.VERTEX_SHADER, vsSrc));
+        gl.attachShader(p, compileShader(gl.FRAGMENT_SHADER, fsSrc));
+        gl.linkProgram(p);
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+          throw new Error(gl.getProgramInfoLog(p) || "Program link error");
+        }
+        return p;
+      }
+
+      let meshProg, lineProg;
+      let meshVAO = null, wireVAO = null, gridVAO = null;
+      let meshVertCount = 0, wireVertCount = 0, gridVertCount = 0;
+      let modelMatrix = new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]);
+      let activeColor = [0.22, 0.34, 0.45];
+      let activeSpec = [0.55, 0.62, 0.70];
+      let showWireframe = false;
+      let showGrid = true;
+
+      if (gl) {
+        meshProg = createProgram(VS_MESH, FS_MESH);
+        lineProg = createProgram(VS_LINE, FS_LINE);
+        buildGrid();
+        gl.enable(gl.DEPTH_TEST);
+        gl.clearColor(0.9725, 0.9804, 0.9882, 1.0); // #F8FAFC
+      }
+
+      function buildGrid() {
+        const lines = [];
+        const half = 1.6;
+        const step = 0.2;
+        const steps = Math.round((half * 2) / step);
+        for (let i = 0; i <= steps; i++) {
+          const v = -half + i * step;
+          lines.push(v, 0, -half, v, 0, half);
+          lines.push(-half, 0, v, half, 0, v);
+        }
+        const arr = new Float32Array(lines);
+        gridVertCount = arr.length / 3;
+        gridVAO = gl.createVertexArray();
+        gl.bindVertexArray(gridVAO);
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(lineProg, "aPos");
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
+        gl.bindVertexArray(null);
+      }
+
+      function uploadMesh(parsed, upAxis, color, specular) {
+        if (!gl) return;
+        activeColor = color;
+        activeSpec = specular;
+
+        if (meshVAO) gl.deleteVertexArray(meshVAO);
+        if (wireVAO) gl.deleteVertexArray(wireVAO);
+
+        // Build solid VAO
+        meshVAO = gl.createVertexArray();
+        gl.bindVertexArray(meshVAO);
+
+        const posBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, parsed.positions, gl.STATIC_DRAW);
+        const pLoc = gl.getAttribLocation(meshProg, "aPos");
+        gl.enableVertexAttribArray(pLoc);
+        gl.vertexAttribPointer(pLoc, 3, gl.FLOAT, false, 0, 0);
+
+        const normBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, normBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, parsed.normals, gl.STATIC_DRAW);
+        const nLoc = gl.getAttribLocation(meshProg, "aNormal");
+        gl.enableVertexAttribArray(nLoc);
+        gl.vertexAttribPointer(nLoc, 3, gl.FLOAT, false, 0, 0);
+
+        gl.bindVertexArray(null);
+        meshVertCount = parsed.triCount * 3;
+
+        // Build wireframe edge buffer (triangle edges)
+        const wirePos = new Float32Array(parsed.triCount * 18);
+        for (let i = 0; i < parsed.triCount; i++) {
+          const s = i * 9;
+          const d = i * 18;
+          // edge 0-1
+          wirePos[d] = parsed.positions[s]; wirePos[d+1] = parsed.positions[s+1]; wirePos[d+2] = parsed.positions[s+2];
+          wirePos[d+3] = parsed.positions[s+3]; wirePos[d+4] = parsed.positions[s+4]; wirePos[d+5] = parsed.positions[s+5];
+          // edge 1-2
+          wirePos[d+6] = parsed.positions[s+3]; wirePos[d+7] = parsed.positions[s+4]; wirePos[d+8] = parsed.positions[s+5];
+          wirePos[d+9] = parsed.positions[s+6]; wirePos[d+10] = parsed.positions[s+7]; wirePos[d+11] = parsed.positions[s+8];
+          // edge 2-0
+          wirePos[d+12] = parsed.positions[s+6]; wirePos[d+13] = parsed.positions[s+7]; wirePos[d+14] = parsed.positions[s+8];
+          wirePos[d+15] = parsed.positions[s]; wirePos[d+16] = parsed.positions[s+1]; wirePos[d+17] = parsed.positions[s+2];
+        }
+        wireVAO = gl.createVertexArray();
+        gl.bindVertexArray(wireVAO);
+        const wBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, wBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, wirePos, gl.STATIC_DRAW);
+        const wLoc = gl.getAttribLocation(lineProg, "aPos");
+        gl.enableVertexAttribArray(wLoc);
+        gl.vertexAttribPointer(wLoc, 3, gl.FLOAT, false, 0, 0);
+        gl.bindVertexArray(null);
+        wireVertCount = parsed.triCount * 6;
+
+        // Normalize model so max dimension = 1.6 units and rests on grid Y=0
+        const maxDim = Math.max(parsed.size[0], parsed.size[1], parsed.size[2], 1e-4);
+        const scale = 1.6 / maxDim;
+        const cx = parsed.center[0], cy = parsed.center[1], cz = parsed.center[2];
+
+        if (upAxis === "Z") {
+          // Rotate -90 deg about X so CAD Z-up becomes WebGL Y-up
+          const minYWorld = parsed.min[2];
+          const rot = mat4RotateX(-Math.PI * 0.5);
+          const trans = mat4FromTranslationScale(-cx * scale, -cy * scale, -minYWorld * scale, scale);
+          modelMatrix = mat4Multiply(rot, trans);
+          cam.target = [0, (parsed.max[2] - parsed.min[2]) * scale * 0.5, 0];
+        } else {
+          const trans = mat4FromTranslationScale(-cx * scale, -parsed.min[1] * scale, -cz * scale, scale);
+          modelMatrix = trans;
+          cam.target = [0, (parsed.max[1] - parsed.min[1]) * scale * 0.5, 0];
+        }
+
+        render();
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* Smooth Orbit / Pan / Zoom Camera                                   */
+      /* ------------------------------------------------------------------ */
+      const cam = {
+        yaw: 0.72,
+        pitch: 0.48,
+        dist: 2.95,
+        target: [0, 0.45, 0]
+      };
+
+      const VIEW_PRESETS = {
+        iso:   { yaw: 0.72, pitch: 0.48, dist: 2.95, label: "ISO" },
+        front: { yaw: 0.0,  pitch: 0.04, dist: 2.85, label: "FRONT" },
+        side:  { yaw: 1.57, pitch: 0.04, dist: 2.85, label: "SIDE" },
+        top:   { yaw: 0.0,  pitch: 1.48, dist: 2.95, label: "TOP" },
+        reset: { yaw: 0.72, pitch: 0.48, dist: 2.95, label: "ISO" }
+      };
+
+      function getEyePosition() {
+        const cp = Math.cos(cam.pitch);
+        return [
+          cam.target[0] + cam.dist * cp * Math.sin(cam.yaw),
+          cam.target[1] + cam.dist * Math.sin(cam.pitch),
+          cam.target[2] + cam.dist * cp * Math.cos(cam.yaw)
+        ];
+      }
+
+      function resizeCanvas() {
+        if (!gl) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
+        const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+
+      function render() {
+        if (!gl) return;
+        resizeCanvas();
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+        const aspect = canvas.width / Math.max(1, canvas.height);
+        const proj = mat4Perspective(0.68, aspect, 0.05, 50.0);
+        const eye = getEyePosition();
+        const view = mat4LookAt(eye, cam.target, [0, 1, 0]);
+        const vp = mat4Multiply(proj, view);
+
+        // Draw drafting grid
+        if (showGrid && gridVAO) {
+          gl.useProgram(lineProg);
+          gl.uniformMatrix4fv(gl.getUniformLocation(lineProg, "uMVP"), false, vp);
+          gl.uniform4f(gl.getUniformLocation(lineProg, "uColor"), 0.80, 0.84, 0.88, 1.0); // #CBD5E1
+          gl.bindVertexArray(gridVAO);
+          gl.drawArrays(gl.LINES, 0, gridVertCount);
+        }
+
+        // Draw shaded STL mesh
+        if (meshVAO && meshVertCount > 0) {
+          const mvp = mat4Multiply(vp, modelMatrix);
+          gl.useProgram(meshProg);
+          gl.uniformMatrix4fv(gl.getUniformLocation(meshProg, "uMVP"), false, mvp);
+          gl.uniformMatrix4fv(gl.getUniformLocation(meshProg, "uModel"), false, modelMatrix);
+          gl.uniform3fv(gl.getUniformLocation(meshProg, "uBaseColor"), activeColor);
+          gl.uniform3fv(gl.getUniformLocation(meshProg, "uSpecColor"), activeSpec);
+          gl.uniform3fv(gl.getUniformLocation(meshProg, "uEye"), eye);
+
+          gl.enable(gl.POLYGON_OFFSET_FILL);
+          gl.polygonOffset(1.0, 1.0);
+          gl.bindVertexArray(meshVAO);
+          gl.drawArrays(gl.TRIANGLES, 0, meshVertCount);
+          gl.disable(gl.POLYGON_OFFSET_FILL);
+
+          if (showWireframe && wireVAO) {
+            gl.useProgram(lineProg);
+            gl.uniformMatrix4fv(gl.getUniformLocation(lineProg, "uMVP"), false, mvp);
+            gl.uniform4f(gl.getUniformLocation(lineProg, "uColor"), 0.059, 0.090, 0.165, 0.42); // #0F172A
+            gl.bindVertexArray(wireVAO);
+            gl.drawArrays(gl.LINES, 0, wireVertCount);
+          }
+        }
+        gl.bindVertexArray(null);
+      }
+
+      // Pointer & Touch Controls
+      let dragging = false;
+      let dragMode = "orbit";
+      let lastX = 0, lastY = 0;
+      let pinchDist = null;
+
+      canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+      canvas.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        dragMode = (e.button === 2 || e.shiftKey) ? "pan" : "orbit";
+        lastX = e.clientX;
+        lastY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        if (dragMode === "orbit") {
+          cam.yaw -= dx * 0.008;
+          cam.pitch = Math.max(-1.48, Math.min(1.52, cam.pitch + dy * 0.008));
+        } else {
+          const panScale = cam.dist * 0.0014;
+          const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+          cam.target[0] -= (cy * dx) * panScale;
+          cam.target[2] += (sy * dx) * panScale;
+          cam.target[1] += dy * panScale;
+        }
+        render();
+      });
+      canvas.addEventListener("pointerup", () => { dragging = false; });
+      canvas.addEventListener("pointercancel", () => { dragging = false; });
+      canvas.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const factor = e.deltaY > 0 ? 1.1 : 0.91;
+        cam.dist = Math.max(0.9, Math.min(8.0, cam.dist * factor));
+        render();
+      }, { passive: false });
+
+      canvas.addEventListener("touchmove", (e) => {
+        if (e.touches.length === 2) {
+          e.preventDefault();
+          const d = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          if (pinchDist !== null && d > 0) {
+            cam.dist = Math.max(0.9, Math.min(8.0, cam.dist * (pinchDist / d)));
+            render();
+          }
+          pinchDist = d;
+        }
+      }, { passive: false });
+      canvas.addEventListener("touchend", () => { pinchDist = null; });
+      window.addEventListener("resize", render);
+
+      /* ------------------------------------------------------------------ */
+      /* UI State & Asset Loader                                            */
+      /* ------------------------------------------------------------------ */
+      let activeCaseId = "01";
+      let activeVariantKey = "main";
+      const meshCache = new Map();
+
+      const loadingBanner = document.getElementById("loading-banner");
+      const viewportTitle = document.getElementById("viewport-title");
+      const viewportStatus = document.getElementById("viewport-status");
+      const fosBadge = document.getElementById("fos-badge");
+      const caseSummary = document.getElementById("case-summary");
+      const specTbody = document.getElementById("spec-tbody");
+      const downloadLinks = document.getElementById("download-links");
+      const readmeLink = document.getElementById("readme-link");
+      const variantBar = document.getElementById("case03-variant-bar");
+      const hudView = document.getElementById("hud-view");
+      const metaTris = document.getElementById("meta-tris");
+      const metaBbox = document.getElementById("meta-bbox");
+      const metaFile = document.getElementById("meta-file");
+
+      function updateSpecTable(caseObj, variant) {
+        viewportTitle.textContent = caseObj.title;
+        viewportStatus.textContent = caseObj.solverBadge;
+        fosBadge.textContent = variant.fosBadge || caseObj.fosBadge;
+        caseSummary.textContent = caseObj.summary;
+        readmeLink.href = caseObj.readme;
+
+        specTbody.innerHTML = "";
+        for (const r of variant.rows) {
+          const tr = document.createElement("tr");
+          if (r.section) {
+            tr.className = "section-row";
+            const th = document.createElement("th");
+            th.colSpan = 2;
+            th.textContent = r.section;
+            tr.appendChild(th);
+          } else {
+            const tdK = document.createElement("td");
+            tdK.className = "key";
+            tdK.textContent = r.k;
+            const tdV = document.createElement("td");
+            tdV.className = "val" + (r.cls ? " " + r.cls : "");
+            tdV.textContent = r.v;
+            tr.appendChild(tdK);
+            tr.appendChild(tdV);
+          }
+          specTbody.appendChild(tr);
+        }
+
+        const baseName = variant.stl.split("/").pop();
+        downloadLinks.innerHTML = `
+          <a class="dl-btn primary" href="${variant.step}" download>Download .STEP</a>
+          <a class="dl-btn" href="${variant.dxf}" download>Download .DXF</a>
+          <a class="dl-btn" href="${variant.stl}" download>Download .STL</a>
+        `;
+        metaFile.textContent = baseName;
+      }
+
+      async function loadCase(caseId, variantKey) {
+        activeCaseId = caseId;
+        const caseObj = CASES[caseId];
+        activeVariantKey = variantKey || caseObj.defaultVariant;
+        const variant = caseObj.variants[activeVariantKey];
+
+        // Tab active state
+        document.querySelectorAll(".case-tab").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.case === caseId);
+        });
+
+        // Case 03 variant toggle visibility
+        variantBar.classList.toggle("visible", caseId === "03");
+        if (caseId === "03") {
+          document.getElementById("btn-variant-baseline").classList.toggle("active", activeVariantKey === "baseline");
+          document.getElementById("btn-variant-lightened").classList.toggle("active", activeVariantKey === "lightened");
+        }
+
+        updateSpecTable(caseObj, variant);
+
+        if (!gl) return;
+        loadingBanner.classList.add("visible");
+        try {
+          let parsed = meshCache.get(variant.stl);
+          if (!parsed) {
+            const res = await fetch(variant.stl);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const buf = await res.arrayBuffer();
+            parsed = parseSTL(buf);
+            meshCache.set(variant.stl, parsed);
+          }
+          metaTris.textContent = parsed.triCount.toLocaleString();
+          metaBbox.textContent = `${parsed.size[0].toFixed(0)}×${parsed.size[1].toFixed(0)}×${parsed.size[2].toFixed(0)}`;
+          uploadMesh(parsed, variant.upAxis, variant.color, variant.specular);
+        } catch (err) {
+          metaTris.textContent = "ERR";
+          metaBbox.textContent = err.message || "Load failed";
+        } finally {
+          loadingBanner.classList.remove("visible");
+        }
+      }
+
+      // Bind Case tabs
+      document.querySelectorAll(".case-tab").forEach((btn) => {
+        btn.addEventListener("click", () => loadCase(btn.dataset.case));
+      });
+
+      // Bind Case 03 variant toggle
+      document.getElementById("btn-variant-baseline").addEventListener("click", () => {
+        loadCase("03", "baseline");
+      });
+      document.getElementById("btn-variant-lightened").addEventListener("click", () => {
+        loadCase("03", "lightened");
+      });
+
+      // Bind view presets
+      document.querySelectorAll("[data-view]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const preset = VIEW_PRESETS[btn.dataset.view];
+          if (!preset) return;
+          cam.yaw = preset.yaw;
+          cam.pitch = preset.pitch;
+          cam.dist = preset.dist;
+          hudView.textContent = "VIEW: " + preset.label;
+          document.querySelectorAll("[data-view]").forEach((b) => {
+            b.classList.toggle("active", b === btn || (btn.dataset.view === "reset" && b.dataset.view === "iso"));
+          });
+          render();
+        });
+      });
+
+      // Bind wireframe & grid toggles
+      const btnWire = document.getElementById("btn-wireframe");
+      btnWire.addEventListener("click", () => {
+        showWireframe = !showWireframe;
+        btnWire.textContent = "Wireframe: " + (showWireframe ? "ON" : "OFF");
+        btnWire.classList.toggle("active", showWireframe);
+        render();
+      });
+
+      const btnGrid = document.getElementById("btn-grid");
+      btnGrid.addEventListener("click", () => {
+        showGrid = !showGrid;
+        btnGrid.textContent = "Grid: " + (showGrid ? "ON" : "OFF");
+        btnGrid.classList.toggle("active", showGrid);
+        render();
+      });
+
+      // Initial load
+      loadCase("01", "main");
+    })();
   </script>
 </body>
 </html>
